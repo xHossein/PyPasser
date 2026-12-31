@@ -13,8 +13,11 @@ from pypasser.structs import SolverResult
 if TYPE_CHECKING:  # pragma: no cover
     from pypasser.browsers import BrowserAdapter
 
-CHECKBOX_FRAME = "iframe[name^='a-']"
-AUDIO_FRAME = "iframe[title^='recaptcha challenge']"
+# Pages can carry more than one matching iframe (e.g. an invisible reCAPTCHA
+# widget next to the visible one); frame_locator() is strict, so restrict the
+# selector to the visible iframe.
+CHECKBOX_FRAME = "iframe[name^='a-']:visible"
+AUDIO_FRAME = "iframe[title^='recaptcha challenge']:visible"
 
 CHECKBOX_SELECTOR = "#recaptcha-anchor"
 AUDIO_BUTTON_SELECTOR = "#recaptcha-audio-button"
